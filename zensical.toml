@@ -1,0 +1,27 @@
+[project]
+site_name = "Visores web para el proyecto del primer cuatrimestre"
+site_url = "https://gss-mtig.github.io/proy1Q/"
+site_description = "Guías paso a paso para crear visores web con Leaflet, MapLibre y servicios geográficos."
+site_author = "Proyecto 1Q"
+repo_url = "https://github.com/gss-mtig/proy1Q"
+use_directory_urls = true
+
+nav = [
+  { "Inicio" = "index.md" },
+  { "Leaflet + QGIS Server (WMS)" = "leaflet-qgis-server.md" },
+  { "MapLibre + teselas vectoriales" = "maplibre-martin-tileserver.md" },
+]
+
+[project.theme]
+variant = "classic"
+language = "es"
+features = ["content.code.copy"]
+
+[project.markdown_extensions]
+admonition = {}
+"pymdownx.superfences" = {}
+"pymdownx.magiclink" = {}
+footnotes = {}
+attr_list = {}
+
+[project.plugins.search]

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visor Leaflet · QGIS Server WMS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    html, body { height: 100%; margin: 0; font: 14px system-ui, sans-serif; }
+    header { height: 64px; box-sizing: border-box; padding: 8px 14px; color: white; background: #a71930; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 2px 0 0; font-size: 12px; }
+    #map { height: calc(100% - 64px); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Visor Leaflet · QGIS Server WMS</h1>
+    <p>Ejemplo docente: cambia el servidor, el proyecto y los nombres de capa.</p>
+  </header>
+  <div id="map" aria-label="Mapa interactivo"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // 1. Crea el mapa y fija el centro [latitud, longitud] y el zoom inicial.
+    const map = L.map('map').setView([41.34455, 2.038758], 10);
+
+    // 2. Selecciona UNA dirección: local o UAB.
+    // Local (ejemplo Windows de clase): cambia la ruta a tu proyecto QGIS.
+    const urlWMSLocal = 'http://localhost/cgi-bin/qgis_mapserv.fcgi.exe?map=D:/SDIS/MyProject2024/mun_com.qgs';
+    // UAB (proyecto de ejemplo publicado): el archivo debe existir en /projects.
+    const urlWMSUAB = 'http://158.109.149.79/qgis-server/?MAP=/projects/municipios.qgz';
+    const wmsUrl = urlWMSUAB; // Para usar local, reemplaza por urlWMSLocal.
+
+    // 3. Añade un mapa base. Es independiente del servicio WMS de QGIS.
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // 4. Pide a QGIS Server una imagen WMS transparente para cada vista del mapa.
+    // Los identificadores 'municipios' y 'comarcas' son ejemplos: consulta GetCapabilities.
+    const municipios = L.tileLayer.wms(wmsUrl, {
+      layers: 'municipios',
+      format: 'image/png',
+      transparent: true,
+      attribution: 'Datos: sustituye por la fuente de tu proyecto'
+    });
+    const comarcas = L.tileLayer.wms(wmsUrl, {
+      layers: 'comarcas',
+      format: 'image/png',
+      transparent: true
+    });
+
+    // 5. Añade el selector de capas y la escala.
+    L.control.layers({ 'OpenStreetMap': osm }, {
+      'Municipios (WMS)': municipios,
+      'Comarcas (WMS)': comarcas
+    }, { collapsed: false }).addTo(map);
+    L.control.scale({ imperial: false }).addTo(map);
+
+    // Para cambiar la vista: map.setView([latitud, longitud], zoom).
+  </script>
+</body>
+</html>
